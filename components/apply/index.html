@@ -11,32 +11,18 @@
   <link rel="stylesheet" href="./style.css">
 </head>
 <body class="apply-page-body">
-  <!-- 메인 페이지와 동일한 헤더 시스템. 신청 페이지에서는 현재 페이지가 이미 '예약 신청'이므로 CTA만 HOME으로 변경합니다. -->
-  <header class="site-header" data-header>
-    <a class="brand-mark" href="../../index.html" aria-label="[MOV] 홈">
-      <img src="../../img/logo.png" alt="[MOV]">
-    </a>
-    <nav class="desktop-nav" aria-label="주요 메뉴">
-      <a href="../../index.html#problem">ABOUT</a>
+  <header class="apply-header">
+    <a class="apply-logo" href="../../index.html" aria-label="MOV 홈">M<span>O</span>V.</a>
+    <button class="apply-menu-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false" data-menu-toggle>☰</button>
+    <nav class="apply-nav" aria-label="주요 메뉴" data-menu-panel>
+      <a href="../../index.html#about">ABOUT</a>
       <a href="../../index.html#consulting">CONSULTING</a>
+      <a href="../../index.html#gallery">MOOD</a>
+      <a href="../../index.html#reviews">REVIEWS</a>
       <a href="../../index.html#process">PROCESS</a>
-      <a href="../../index.html#review">REVIEW</a>
-      <a href="../../index.html#instagram">INSTAGRAM</a>
-      <a href="../../index.html#faq">FAQ</a>
+      <a href="../../index.html#contact">CONTACT</a>
+      <a class="apply-home-link" href="../../index.html">HOME ↗</a>
     </nav>
-    <a class="header-cta" href="../../index.html">HOME <span aria-hidden="true">↗</span></a>
-    <button class="menu-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false" data-menu-toggle>
-      <span></span><span></span>
-    </button>
-    <div class="menu-panel" data-menu-panel>
-      <a href="../../index.html#problem">ABOUT</a>
-      <a href="../../index.html#consulting">CONSULTING</a>
-      <a href="../../index.html#process">PROCESS</a>
-      <a href="../../index.html#review">REVIEW</a>
-      <a href="../../index.html#instagram">INSTAGRAM</a>
-      <a href="../../index.html#faq">FAQ</a>
-      <a class="menu-panel__cta" href="../../index.html">HOME <span>↗</span></a>
-    </div>
   </header>
 
   <main class="apply-page">
@@ -125,13 +111,12 @@
   </main>
 
   <footer class="apply-footer">
-    <span>[MOV]</span>
-    <span>PERSONAL STYLE CONSULTING</span>
+    <div class="apply-footer-brand"><strong>MOV.</strong><span>Personal Color &amp; Styling Studio</span></div>
+    <p>© 2026 MOV. All Rights Reserved.</p>
   </footer>
 
   <script src="./script.js"></script>
   <script>
-    // 메인 페이지와 동일한 모바일 메뉴 동작을 독립 페이지에서도 사용합니다.
     const menuToggle = document.querySelector('[data-menu-toggle]');
     const menuPanel = document.querySelector('[data-menu-panel]');
     if (menuToggle && menuPanel) {
@@ -139,23 +124,13 @@
         const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
         menuToggle.setAttribute('aria-expanded', String(!isOpen));
         menuPanel.classList.toggle('is-open', !isOpen);
+        menuToggle.textContent = isOpen ? '☰' : '×';
       });
-      menuPanel.querySelectorAll('a').forEach((link) => {
-        link.addEventListener('click', () => {
-          menuToggle.setAttribute('aria-expanded', 'false');
-          menuPanel.classList.remove('is-open');
-        });
-      });
-    }
-
-    // 메인 페이지와 동일한 헤더 스크롤 고정 동작(.site-header.is-scrolled)을 사용합니다.
-    const siteHeader = document.querySelector('[data-header]');
-    if (siteHeader) {
-      const updateHeaderScrolled = () => {
-        siteHeader.classList.toggle('is-scrolled', window.scrollY > 4);
-      };
-      updateHeaderScrolled();
-      window.addEventListener('scroll', updateHeaderScrolled, { passive: true });
+      menuPanel.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuPanel.classList.remove('is-open');
+        menuToggle.textContent = '☰';
+      }));
     }
   </script>
 </body>
