@@ -2,146 +2,108 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
-  <meta name="keywords" content="모브, 모브 컨설팅, 스타일 컨설팅, 이미지 컨설팅, MOV, 퍼스널 이미지 스타일, 퍼스널컬러">
-  <meta name="naver-site-verification" content="98a8eb7955b00440aecf83470c7d2e6aebd0e604" />
-  <meta name="google-site-verification" content="w7S1USUQ15w9SkTX4L1LeK21K7jadj3GdFYM9jM17FY" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#F8F6F2">
-  <meta name="description" content="모브(MOV)는 퍼스널컬러와 개인의 고유한 매력을 발견하고 어울리는 스타일을 제안하는 퍼스널 스타일 컨설팅 브랜드입니다.">
-  <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://mov-phi.vercel.app/">
-  <meta property="og:title" content="모브(MOV) 공식 홈페이지 | 퍼스널컬러 & 퍼스널 스타일 컨설팅">
-  <meta property="og:description" content="모브(MOV)는 퍼스널컬러와 개인의 고유한 매력을 발견하고 어울리는 스타일을 제안하는 퍼스널 스타일 컨설팅 브랜드입니다.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f3ee">
+  <meta name="description" content="모브(MOV)는 나의 취향과 분위기, 생활 방식에 어울리는 퍼스널 스타일을 함께 찾아가는 컨설팅 브랜드입니다.">
+  <meta property="og:title" content="MOV — Find your own mood">
+  <meta property="og:description" content="나를 이해하는 것에서 시작되는 나만의 스타일.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://mov-phi.vercel.app/">
-  <meta property="og:site_name" content="모브(MOV)">
-  <meta property="og:locale" content="ko_KR">
-  <title>모브(MOV) 공식 홈페이지 | 퍼스널컬러 & 퍼스널 스타일 컨설팅</title>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Organization",
-        "@id": "https://mov-phi.vercel.app/#organization",
-        "name": "모브(MOV)",
-        "alternateName": ["모브", "MOV"],
-        "url": "https://mov-phi.vercel.app/",
-        "logo": "https://mov-phi.vercel.app/img/logo.png",
-        "description": "모브(MOV)는 퍼스널컬러와 개인의 고유한 매력을 발견하고 어울리는 스타일을 제안하는 퍼스널 스타일 컨설팅 브랜드입니다."
-      },
-      {
-        "@type": "WebSite",
-        "@id": "https://mov-phi.vercel.app/#website",
-        "name": "모브(MOV)",
-        "alternateName": ["모브", "MOV"],
-        "url": "https://mov-phi.vercel.app/",
-        "inLanguage": "ko-KR",
-        "publisher": { "@id": "https://mov-phi.vercel.app/#organization" }
-      }
-    ]
-  }
-  </script>
+  <title>MOV — Find your own mood</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
-  <!--원래폰트 구분점
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap" rel="stylesheet">
-  -->
-  <link rel="stylesheet" href="./css/reset.css">
-  <link rel="stylesheet" href="./css/global.css?v=5">
-  <link rel="stylesheet" href="./css/responsive.css?v=5">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root{--paper:#f5f3ee;--ink:#252522;--muted:#77766f;--line:#d9d6ce;--accent:#8a7867;--serif:'Playfair Display',serif;--sans:'DM Sans','Noto Sans KR',sans-serif}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}button{font:inherit}
+    .header{height:82px;padding:0 5.2%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:rgba(245,243,238,.94);position:sticky;top:0;z-index:20;backdrop-filter:blur(14px)}
+    .logo{font-size:27px;font-weight:700;letter-spacing:.16em}.logo span{font-family:var(--serif);font-weight:400;font-style:italic;letter-spacing:0}
+    .nav{display:flex;gap:34px;align-items:center}.nav a,.nav-cta{font-size:10px;letter-spacing:.16em}.nav a{color:#55544f;transition:opacity .2s}.nav a:hover{opacity:.55}.nav-cta{border:1px solid var(--ink);padding:13px 19px;transition:.2s}.nav-cta:hover{background:var(--ink);color:var(--paper)}
+    .menu{display:none;background:none;border:0;font-size:24px}
+    .hero{padding:56px 5.2% 74px;min-height:calc(100vh - 82px);display:flex;flex-direction:column}.hero-top{display:flex;justify-content:space-between;color:var(--muted);font-size:10px;letter-spacing:.18em}.hero-copy{text-align:center;padding:clamp(65px,10vh,120px) 0 54px}.eyebrow{font-size:10px;letter-spacing:.25em;color:var(--accent);margin:0 0 25px}.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(48px,8vw,112px);line-height:1.04;letter-spacing:-.045em;margin:0}.hero h1 em{font-weight:400}.hero-desc{font-size:13px;line-height:2;color:#68675f;margin:27px 0 0}.hero-image{height:min(49vw,510px);min-height:270px;margin:0 auto;width:100%;max-width:1440px}
+    .image-slot{background:#e6e2d9;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#77746d}.image-slot:before{content:"";position:absolute;inset:14px;border:1px solid rgba(95,88,77,.24)}.image-slot .num{font-family:var(--serif);font-size:clamp(60px,10vw,128px);font-weight:400;line-height:1;color:#9b9589}.image-slot .slot-label{position:absolute;bottom:28px;left:30px;font-size:9px;letter-spacing:.18em;color:#777168}.image-slot .slot-note{position:absolute;bottom:28px;right:30px;font-size:9px;letter-spacing:.08em;color:#777168}
+    .section{padding:130px 9%}.section-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:66px}.section-no{font-size:10px;letter-spacing:.18em;color:var(--accent)}.section-title{font-family:var(--serif);font-weight:400;font-size:clamp(42px,6vw,76px);line-height:1.08;letter-spacing:-.035em;margin:0}.section-title small{display:block;font-family:var(--sans);font-size:10px;letter-spacing:.2em;color:var(--accent);margin-bottom:20px;font-weight:500}
+    .about{background:#eae7df}.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:9%;align-items:center}.about-visual{height:540px}.about-copy .korean{font-size:clamp(22px,2.4vw,32px);line-height:1.65;letter-spacing:-.06em;margin:0 0 28px}.about-copy p:last-child{font-size:13px;line-height:2.1;color:#69675f}
+    .manifesto{text-align:center;padding:125px 8% 140px}.manifesto p{font-family:var(--serif);font-size:clamp(34px,5.4vw,70px);line-height:1.25;margin:0;letter-spacing:-.035em}.manifesto p em{color:var(--accent);font-weight:400}.manifesto span{display:block;margin-top:25px;font-size:10px;letter-spacing:.22em;color:var(--muted)}
+    .services{background:#292a27;color:#f5f3ee}.services .section-no,.services .section-title small{color:#b9a795}.service-intro{max-width:520px;margin:-25px 0 55px auto;color:#c6c2b9;font-size:13px;line-height:2}.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.service-card{border-top:1px solid #62615b;padding-top:22px}.service-card .index{font-family:var(--serif);font-size:32px;color:#b9a795}.service-card h3{font-size:17px;font-weight:500;margin:28px 0 13px}.service-card p{font-size:12px;line-height:1.9;color:#c6c2b9;margin:0}
+    .gallery{padding-bottom:140px}.gallery-lead{display:flex;justify-content:space-between;align-items:end;margin-bottom:50px}.gallery-lead p{font-size:12px;line-height:1.9;color:var(--muted);max-width:330px}.gallery-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}.gallery-grid .image-slot:first-child{height:600px}.gallery-stack{display:grid;grid-template-rows:1fr 1fr;gap:18px}.gallery-stack .image-slot{min-height:280px}
+    .process{background:#eae7df}.process-list{border-top:1px solid #c9c5bb}.process-item{display:grid;grid-template-columns:100px 1fr 1fr;gap:25px;padding:28px 0;border-bottom:1px solid #c9c5bb;align-items:start}.process-item .step{font-family:var(--serif);font-size:30px;color:var(--accent)}.process-item h3{font-size:19px;font-weight:500;margin:3px 0}.process-item p{font-size:12px;line-height:1.9;color:#706e66;margin:3px 0}
+    .closing{padding:145px 8%;text-align:center}.closing h2{font-family:var(--serif);font-size:clamp(48px,8vw,100px);font-weight:400;line-height:1.05;margin:0}.closing p{font-size:13px;line-height:2;color:var(--muted);margin:25px 0 35px}.button{display:inline-flex;align-items:center;gap:36px;padding:17px 23px;border:1px solid var(--ink);font-size:10px;letter-spacing:.15em;transition:.2s}.button:hover{background:var(--ink);color:var(--paper)}
+    .footer{padding:38px 5.2%;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:10px;letter-spacing:.12em}.footer strong{color:var(--ink);font-size:18px;letter-spacing:.16em}
+    @media(max-width:760px){.header{height:70px;padding:0 6%}.logo{font-size:23px}.menu{display:block}.nav{display:none;position:absolute;top:69px;left:0;right:0;background:var(--paper);padding:25px 7% 30px;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:22px}.nav.open{display:flex}.nav-cta{display:inline-block}.hero{padding:35px 6% 55px;min-height:auto}.hero-top{font-size:8px}.hero-copy{padding:90px 0 48px}.hero h1{font-size:clamp(46px,13vw,76px)}.hero-desc{font-size:12px}.hero-image{height:68vw;min-height:250px}.section{padding:90px 7%}.section-head{margin-bottom:42px}.about-grid{grid-template-columns:1fr;gap:35px}.about-visual{height:420px;order:2}.about-copy{order:1}.manifesto{padding:90px 7%}.service-intro{margin:0 0 40px}.service-grid{grid-template-columns:1fr;gap:34px}.service-card h3{margin:15px 0 10px}.gallery{padding-bottom:90px}.gallery-lead{display:block}.gallery-lead p{margin-top:22px}.gallery-grid{grid-template-columns:1fr}.gallery-grid .image-slot:first-child{height:110vw;max-height:520px}.gallery-stack{grid-template-columns:1fr 1fr;grid-template-rows:1fr}.gallery-stack .image-slot{height:55vw;min-height:190px}.process-item{grid-template-columns:52px 1fr;gap:10px}.process-item p{grid-column:2}.closing{padding:100px 7%}.footer{padding:30px 6%;gap:15px;flex-wrap:wrap}.footer span:last-child{width:100%}}
+  </style>
 </head>
 <body>
-  <div id="header-slot">
-    <header class="site-header" data-header>
-      <a class="brand-mark" href="#hero" aria-label="[MOV] 홈">
-        <img src="./img/logo.png" alt="[MOV]">
-      </a>
-      <nav class="desktop-nav" aria-label="주요 메뉴">
-        <a href="#problem">ABOUT</a>
-        <a href="#consulting" >CONSULTING</a>
-        <a href="#process">PROCESS</a>
-        <a href="#review">REVIEW</a>
-        <a href="#instagram">INSTAGRAM</a>
-        <a href="#faq">FAQ</a>
-      </nav>
-      <a class="header-cta" href="../components/apply/index.html">예약 신청 <span aria-hidden="true">↗</span></a>
-      <button class="menu-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false" data-menu-toggle>
-        <span></span><span></span>
-      </button>
-      <div class="menu-panel" data-menu-panel>
-        <a href="#problem">ABOUT</a>
-        <a href="#consulting">CONSULTING</a>
-        <a href="#process">PROCESS</a>
-        <a href="#review">REVIEW</a>
-        <a href="#instagram">INSTAGRAM</a>
-        <a href="#faq">FAQ</a>
-        <a class="menu-panel__cta" href="../components/apply/index.html">상담 예약 신청하기 <span>↗</span></a>
+  <header class="header">
+    <a class="logo" href="#top" aria-label="MOV 홈">M<span>O</span>V.</a>
+    <button class="menu" type="button" aria-label="메뉴 열기" aria-expanded="false" id="menuButton">☰</button>
+    <nav class="nav" id="nav">
+      <a href="#about">ABOUT</a><a href="#consulting">CONSULTING</a><a href="#gallery">MOOD</a><a href="#process">PROCESS</a><a href="#contact">CONTACT</a>
+      <a class="nav-cta" href="./components/apply/index.html">BOOK A SESSION ↗</a>
+    </nav>
+  </header>
+  <main id="top">
+    <section class="hero">
+      <div class="hero-top"><span>PERSONAL STYLE CONSULTING</span><span>FIND YOUR OWN MOOD · MOV</span></div>
+      <div class="hero-copy">
+        <p class="eyebrow">KNOW YOURSELF, FIRST.</p>
+        <h1>Find your<br><em>own mood.</em></h1>
+        <p class="hero-desc">나를 이해하는 것에서 시작되는 스타일.<br>모브와 함께 지금의 나에게 어울리는 무드를 찾아보세요.</p>
       </div>
-    </header>
-  </div>
-  <main>
-    <div id="hero-slot">
-      <section class="hero" id="hero">
-        <div class="hero__grain" aria-hidden="true"></div>
-        <div class="hero__topline"><span>PERSONAL STYLE CONSULTING</span><span>SEOUL / ONLINE</span></div>
-        <div class="hero__content">
-          <p class="eyebrow hero__eyebrow">KNOW YOURSELF, FIRST.</p>
-          <h1 class="hero__title">스타일은 옷에서 시작하지 않습니다.<br><span>나를 이해하는 것에서 시작됩니다.</span></h1>
-          <p class="hero__description">당신의 취향과 성향, 생활 방식과 원하는 이미지까지 살펴<br>지금의 나에게 가장 자연스러운 스타일을 찾아드립니다.</p>
-          <a class="button button--light" href="#application">상담 예약 신청하기 <span aria-hidden="true">↗</span></a>
+      <!-- IMAGE 01 : 메인 비주얼 이미지를 넣는 위치 -->
+      <div class="hero-image image-slot" role="img" aria-label="이미지 1번 자리"><span class="num">01</span><span class="slot-label">IMAGE 01</span><span class="slot-note">MAIN VISUAL</span></div>
+    </section>
+    <section class="section about" id="about">
+      <div class="section-head"><span class="section-no">01 / ABOUT MOV</span><h2 class="section-title"><small>BE YOURSELF, IN YOUR WAY</small>Style begins<br>with knowing you.</h2></div>
+      <div class="about-grid">
+        <!-- IMAGE 02 : 브랜드 무드 또는 컨설팅 공간 이미지 -->
+        <div class="about-visual image-slot" role="img" aria-label="이미지 2번 자리"><span class="num">02</span><span class="slot-label">IMAGE 02</span><span class="slot-note">BRAND MOOD</span></div>
+        <div class="about-copy"><p class="korean">모두에게 어울리는 하나의 정답보다,<br>나에게 자연스러운 스타일을 찾는 일.</p><p>사람마다 가진 분위기와 취향, 생활 방식은 모두 다릅니다. 모브(MOV)는 정해진 기준에 나를 맞추기보다, 나만의 매력을 이해하고 일상에 자연스럽게 이어지는 스타일을 함께 찾아갑니다.</p></div>
+      </div>
+    </section>
+    <section class="manifesto"><p>Not someone else.<br><em>Just more of you.</em></p><span>YOUR STYLE, YOUR STORY.</span></section>
+    <section class="section services" id="consulting">
+      <div class="section-head"><span class="section-no">02 / CONSULTING</span><h2 class="section-title"><small>WHAT WE EXPLORE</small>Discover your<br>personal style.</h2></div>
+      <p class="service-intro">나를 이루는 여러 요소를 함께 살펴보고, 지금의 나에게 어울리는 방향을 찾아갑니다.</p>
+      <div class="service-grid">
+        <article class="service-card"><span class="index">01</span><h3>Personal Color</h3><p>피부 톤과 전체적인 인상을 살펴 나에게 조화로운 컬러를 알아봅니다.</p></article>
+        <article class="service-card"><span class="index">02</span><h3>Personal Image</h3><p>내가 가진 분위기와 원하는 이미지를 바탕으로 어울리는 스타일을 찾아봅니다.</p></article>
+        <article class="service-card"><span class="index">03</span><h3>Style Direction</h3><p>취향과 생활 방식을 고려해 일상에서 활용할 수 있는 스타일 방향을 정리합니다.</p></article>
+      </div>
+    </section>
+    <section class="section gallery" id="gallery">
+      <div class="gallery-lead"><div><span class="section-no">03 / MOOD ARCHIVE</span><h2 class="section-title" style="margin-top:22px">A mood of<br>your own.</h2></div><p>나만의 분위기를 발견하는 과정.<br>모브의 무드를 담을 이미지들을 이곳에 채워주세요.</p></div>
+      <div class="gallery-grid">
+        <!-- IMAGE 03 : 대표 컨설팅 또는 스타일 이미지 -->
+        <div class="image-slot" role="img" aria-label="이미지 3번 자리"><span class="num">03</span><span class="slot-label">IMAGE 03</span><span class="slot-note">STYLE EDIT</span></div>
+        <div class="gallery-stack">
+          <!-- IMAGE 04 : 컬러 진단 또는 디테일 이미지 -->
+          <div class="image-slot" role="img" aria-label="이미지 4번 자리"><span class="num">04</span><span class="slot-label">IMAGE 04</span><span class="slot-note">COLOR & TONE</span></div>
+          <!-- IMAGE 05 : 공간 또는 소품 이미지 -->
+          <div class="image-slot" role="img" aria-label="이미지 5번 자리"><span class="num">05</span><span class="slot-label">IMAGE 05</span><span class="slot-note">DETAIL</span></div>
         </div>
-        <div class="hero__image-wrap">
-          <img class="hero__image" src="../../img/main2.jpg" alt="이미지 오류" fetchpriority="high">
-        </div>
-      </section>
-    </div>
-    <div id="problem-slot">
-      <section class="about section-light section-pad" id="problem">
-        <div class="section-kicker">01 / ABOUT</div>
-        <div class="about__layout">
-          <p class="display-copy">PERSONAL IS STYLE</p>
-          <div class="about__body">
-            <p class="lead-copy">모두에게 같은 스타일이 어울리는 것은 아닙니다.</p>
-            <p>누군가에게 잘 어울리는 옷이<br>나에게도 잘 어울리는 것은 아니니까요.</p>
-            <p>체형이 다르고, 분위기가 다르고,<br>좋아하는 것도, 살아가는 방식도 다르니까요.</p>
-            <p>그래서 우리는 먼저 나를 이해하고,<br>그 안에서 나에게 어울리는 스타일을 찾아갑니다.</p>
-            <p>모브(MOV)는 퍼스널컬러와 개인의 고유한 매력을 발견하고,<br>어울리는 스타일을 제안하는 퍼스널 스타일 컨설팅 브랜드입니다.</p>
-          </div>
-        </div>
-      </section>
-    </div>
-    <div id="consulting-slot"></div>
-    <div id="process-slot"></div>
-    <div id="application-slot"></div>
-    <div id="style-slot"></div>
-    <div id="-slot"></div>
-    <div id="review-slot"></div>
-    <div id="instagram-slot"></div>
-    <div id="faq-slot"></div>
+      </div>
+    </section>
+    <section class="section process" id="process">
+      <div class="section-head"><span class="section-no">04 / PROCESS</span><h2 class="section-title"><small>FROM YOU TO YOUR STYLE</small>Find your way,<br>step by step.</h2></div>
+      <div class="process-list">
+        <article class="process-item"><span class="step">01</span><h3>상담 및 취향 파악</h3><p>평소 선호하는 스타일과 고민, 원하는 이미지에 대해 이야기를 나눕니다.</p></article>
+        <article class="process-item"><span class="step">02</span><h3>퍼스널 요소 분석</h3><p>개인의 특징과 분위기를 살펴보고 어울리는 방향을 함께 찾아봅니다.</p></article>
+        <article class="process-item"><span class="step">03</span><h3>스타일 방향 제안</h3><p>분석 내용을 바탕으로 일상에서 활용할 수 있는 스타일을 제안합니다.</p></article>
+      </div>
+    </section>
+    <section class="closing" id="contact">
+      <p class="eyebrow">YOUR OWN MOOD, WAITING TO BE FOUND.</p>
+      <h2>Let's find<br><em>your own.</em></h2>
+      <p>나에게 어울리는 스타일이 궁금하다면,<br>모브와 함께 시작해 보세요.</p>
+      <a class="button" href="./components/apply/index.html">상담 예약 신청하기 <span>↗</span></a>
+    </section>
   </main>
-  <div id="footer-slot"></div>
-  <button type="button" class="top-button" data-top-button aria-label="맨 위로 이동">
-    <span aria-hidden="true">▲</span> TOP
-  </button>
-
-  <!-- 팝업 -->
-  <div class="popup-overlay" data-popup-overlay aria-hidden="true">
-    <div class="popup-container" data-popup-container>
-      <a href="https://smore.im/form/EfgZpL2HZR" class="popup-link" data-popup-link aria-label="팝업 이미지 링크" target="_blank" rel="noopener noreferrer">
-        <img src="./event/perfume.jpg" alt="이벤트 이미지" class="popup-image">
-      </a>
-      <div class="popup-actions">
-        <button type="button" class="popup-btn popup-btn-close" data-popup-btn-close aria-label="팝업 닫기">닫기</button>
-        <button type="button" class="popup-btn popup-btn-later" data-popup-btn-later aria-label="24시간 이후에 보기">24시간 이후에 보기</button>
-      </div>
-    </div>
-  </div>
-
-  <script src="./js/components.js?v=2" defer></script>
-  <script src="./js/review.js?v=1" defer></script>
-  <script src="./js/main.js" defer></script>
-  <script src="./js/popup.js" defer></script>
+  <footer class="footer"><strong>MOV.</strong><span>PERSONAL STYLE CONSULTING</span><span>© MOV. ALL RIGHTS RESERVED.</span></footer>
+  <script>
+    const menuButton=document.getElementById('menuButton');
+    const nav=document.getElementById('nav');
+    menuButton.addEventListener('click',()=>{const opened=nav.classList.toggle('open');menuButton.setAttribute('aria-expanded',String(opened));menuButton.textContent=opened?'×':'☰';});
+    nav.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{nav.classList.remove('open');menuButton.setAttribute('aria-expanded','false');menuButton.textContent='☰';}));
+  </script>
 </body>
 </html>
