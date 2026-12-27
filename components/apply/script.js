@@ -69,9 +69,7 @@ form.addEventListener("submit", async (event) => {
     age: document.getElementById("age").value,
     address: document.getElementById("address").value.trim(),
     available: document.getElementById("available").value.trim(),
-    callTime: document.getElementById("callTime").value.trim(),
-    phone: phoneDigits,
-    instagram: document.getElementById("instagram").value.trim()
+    phone: phoneDigits
   };
 
 
