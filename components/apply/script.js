@@ -3,6 +3,17 @@ const GOOGLE_APPS_SCRIPT_URL =
 
 
 const form = document.getElementById("applicationForm");
+const serviceSelect = document.getElementById("service");
+const requestedService = new URLSearchParams(window.location.search).get("service");
+const serviceLabels = {
+  color: "퍼스널컬러",
+  skeleton: "골격진단",
+  styling: "맞춤코디",
+  perfume: "나만의 향수 만들기"
+};
+if (requestedService && serviceLabels[requestedService]) {
+  serviceSelect.value = serviceLabels[requestedService];
+}
 const phoneInput = document.getElementById("phone");
 const message = document.getElementById("formMessage");
 
