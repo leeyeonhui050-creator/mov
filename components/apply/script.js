@@ -64,6 +64,7 @@ form.addEventListener("submit", async (event) => {
 
 
   const payload = {
+    service: document.getElementById("service").value,
     name: document.getElementById("name").value.trim(),
     gender: document.getElementById("gender").value,
     age: document.getElementById("age").value,
