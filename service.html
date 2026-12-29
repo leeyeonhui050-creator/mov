@@ -15,6 +15,13 @@
     main{padding:62px 9% 120px}.crumb{font-size:10px;letter-spacing:.18em;color:var(--accent);margin:0 0 38px}.detail-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:8%;align-items:center}.visual{height:min(68vw,690px);min-height:420px;background:#e7e2d9;overflow:hidden}.visual img{width:100%;height:100%;object-fit:cover;display:block}.visual img.fit-contain{object-fit:contain;background:#e7e2d9}.copy{padding:20px 0}.eyebrow{font-size:10px;letter-spacing:.2em;color:var(--accent);margin:0 0 20px}.copy h1{font-family:var(--serif);font-size:clamp(48px,6vw,82px);font-weight:400;line-height:1.04;letter-spacing:-.04em;margin:0 0 25px}.lead{font-size:16px;line-height:1.9;letter-spacing:-.04em;margin:0 0 18px}.price{font-size:15px;font-weight:600;letter-spacing:.02em;margin:0 0 28px;color:var(--ink)}.price span{font-size:9px;font-weight:500;letter-spacing:.16em;color:var(--accent);margin-right:12px;vertical-align:2px}.description{font-size:13px;line-height:2.15;color:#6e6b63;white-space:pre-line}.line{height:1px;background:var(--line);margin:34px 0}.includes-title{font-size:10px;letter-spacing:.16em;color:var(--accent);margin:0 0 17px}.includes{padding:0;margin:0;list-style:none}.includes li{font-size:13px;padding:11px 0;border-bottom:1px solid var(--line)}.cta-row{display:flex;align-items:center;gap:20px;margin-top:35px;flex-wrap:wrap}.cta{display:inline-flex;align-items:center;gap:30px;padding:17px 22px;background:var(--ink);color:var(--paper);font-size:10px;letter-spacing:.13em;transition:opacity .2s}.cta:hover{opacity:.78}.back-link{font-size:10px;letter-spacing:.12em;color:var(--muted)}.note{font-size:11px;line-height:1.8;color:var(--muted);margin-top:22px}.footer{padding:35px 5.2%;border-top:1px solid var(--line);font-size:10px;color:var(--muted);letter-spacing:.08em;display:flex;justify-content:space-between;gap:20px}.footer strong{font-size:20px;color:var(--ink);letter-spacing:.16em}
     .perfume-page{width:100%;max-width:1440px;margin:0 auto;padding:0 0 30px}
     .perfume-page[hidden]{display:none}
+    .perfume-hero{display:grid;grid-template-columns:1fr 1fr;min-height:560px;background:#173b32;overflow:hidden}
+    .perfume-hero-copy{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(42px,7vw,100px);color:#f5f1e8}
+    .perfume-hero-kicker{font-size:12px;letter-spacing:.16em;margin:0 0 62px;color:#d6cbb7}
+    .perfume-hero h1{font-family:'Noto Sans KR',sans-serif;font-size:clamp(34px,4.1vw,58px);font-weight:500;line-height:1.55;letter-spacing:-.075em;word-break:keep-all;margin:0 0 24px}
+    .perfume-hero-lead{font-size:clamp(13px,1.2vw,16px);line-height:2;letter-spacing:-.04em;color:#e0ddd3;margin:0;word-break:keep-all}
+    .perfume-hero-photo{position:relative;min-height:560px;overflow:hidden;background:#9a7651}
+    .perfume-hero-photo img{position:absolute;top:0;right:0;width:200%;height:100%;max-width:none;object-fit:cover;object-position:right center}
     .perfume-reference{width:100%;margin:0 auto;background:#f8f6f2}
     .perfume-reference img{display:block;width:100%;height:auto}
     .perfume-booking{text-align:center;padding:76px 7% 90px;background:#f5f3ee}
@@ -24,7 +31,7 @@
     .perfume-booking-copy{font-size:13px;line-height:1.9;color:#77766f;margin:0 0 28px}
     .perfume-booking .cta{justify-content:center}
     .detail-grid[hidden]{display:none}
-    @media(max-width:760px){.header{height:70px;padding:0 6%}.logo{font-size:23px}main{padding:38px 7% 85px}.detail-grid{grid-template-columns:1fr;gap:35px}.visual{height:112vw;min-height:300px;max-height:560px}.copy{padding:0}.copy h1{font-size:58px}.lead{font-size:15px}.footer{padding:28px 7%;flex-direction:column}}
+    @media(max-width:760px){.header{height:70px;padding:0 6%}.logo{font-size:23px}main{padding:38px 7% 85px}.detail-grid{grid-template-columns:1fr;gap:35px}.visual{height:112vw;min-height:300px;max-height:560px}.copy{padding:0}.copy h1{font-size:58px}.lead{font-size:15px}.perfume-hero{grid-template-columns:1fr;min-height:0}.perfume-hero-copy{min-height:390px;padding:44px 9%}.perfume-hero-kicker{margin-bottom:48px}.perfume-hero h1{font-size:clamp(34px,9vw,48px)}.perfume-hero-photo{min-height:105vw;max-height:540px}.perfume-hero-photo img{width:200%;height:100%}.footer{padding:28px 7%;flex-direction:column}}
   </style>
 </head>
 <body>
@@ -32,7 +39,16 @@
   <main>
     <p class="crumb" id="serviceCrumb">MOV / PERSONAL STYLE CONSULTING</p>
     <section class="perfume-page" id="perfumePage" hidden>
-      <div class="perfume-reference"><img src="./PERFUME/1.png" alt="프라이빗 시그니처 향수 체험 소개"></div>
+      <section class="perfume-hero" aria-labelledby="perfumeHeroTitle">
+        <div class="perfume-hero-copy">
+          <p class="perfume-hero-kicker">프라이빗 시그니처 향수체험</p>
+          <h1 id="perfumeHeroTitle">보이지 않는 나의 결,<br>향으로 기록하다</h1>
+          <p class="perfume-hero-lead">유행하는 향수가 아닌<br>나의 아우라를 찾는 시간</p>
+        </div>
+        <div class="perfume-hero-photo">
+          <img src="./PERFUME/1.png" alt="앰버 컬러 향수병 사진">
+        </div>
+      </section>
       <div class="perfume-reference"><img src="./PERFUME/2.png" alt="나만의 시그니처 향을 찾아가는 4단계"></div>
       <div class="perfume-reference"><img src="./PERFUME/3.png" alt="이미지와 향의 조화 사례"></div>
       <div class="perfume-booking">
