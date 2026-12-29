@@ -31,7 +31,7 @@
         <div class="line"></div>
         <p class="includes-title">WHAT YOU'LL EXPLORE</p>
         <ul class="includes" id="serviceIncludes"></ul>
-        <div class="cta-row"><a class="cta" href="./components/apply/index.html?service='+encodeURIComponent(key)+'">상담 신청하기 <span>↗</span></a><a class="back-link" href="./index.html#gallery">다른 서비스 보기</a></div>
+        <div class="cta-row"><a class="cta" href="./components/apply/index.html">상담 신청하기 <span>↗</span></a><a class="back-link" href="./index.html#gallery">다른 서비스 보기</a></div>
         <p class="note">신청 내용을 확인한 뒤 안내 연락을 드립니다.</p>
       </div>
     </section>
@@ -46,6 +46,7 @@
     };
     const key=new URLSearchParams(location.search).get('type')||'color';
     const service=services[key]||services.color;
+    document.querySelector('.cta-row .cta').href='./components/apply/index.html?service='+encodeURIComponent(key);
     document.title='MOV — '+service.title;
     document.getElementById('serviceImage').src=service.image;
     if(key==='skeleton') document.getElementById('serviceImage').classList.add('fit-contain');
