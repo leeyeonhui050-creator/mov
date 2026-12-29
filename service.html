@@ -31,7 +31,7 @@
         <div class="line"></div>
         <p class="includes-title">WHAT YOU'LL EXPLORE</p>
         <ul class="includes" id="serviceIncludes"></ul>
-        <div class="cta-row"><a class="cta" href="./components/apply/index.html">상담 신청하기 <span>↗</span></a><a class="back-link" href="./index.html#gallery">다른 서비스 보기</a></div>
+        <div class="cta-row"><a class="cta" href="./components/apply/index.html?service='+encodeURIComponent(key)+'">상담 신청하기 <span>↗</span></a><a class="back-link" href="./index.html#gallery">다른 서비스 보기</a></div>
         <p class="note">신청 내용을 확인한 뒤 안내 연락을 드립니다.</p>
       </div>
     </section>
@@ -41,7 +41,8 @@
     const services={
       color:{title:'퍼스널컬러',eyebrow:'COLOR ANALYSIS',image:'./shoping/퍼스널컬러진단(7만원).jpg',price:'7만원',lead:'나를 가장 나답게 빛나게 하는 컬러를 찾아보세요.',description:'피부 톤과 전체적인 인상에 어울리는 색의 방향을 살펴봅니다.\n나에게 조화로운 컬러를 이해하고 옷과 메이크업, 액세서리 등 일상에서 활용할 수 있는 색의 선택 기준을 알아가는 시간입니다.',includes:['나의 피부 톤과 이미지 특징 살펴보기','어울리는 컬러 분위기와 방향 찾기','일상에서 활용할 수 있는 컬러 스타일 팁']},
       skeleton:{title:'골격진단',eyebrow:'BODY & FIT',image:'./shoping/골격체험진단(7만원).jpg',price:'7만원',lead:'나의 체형을 이해하면 스타일의 선택이 달라집니다.',description:'체형의 골격과 전체적인 균형을 살펴 나에게 자연스럽게 어울리는 실루엣과 소재, 핏의 방향을 알아봅니다.\n유행하는 옷에 나를 맞추기보다 나의 특징을 이해하고 편안하게 활용할 수 있는 스타일 기준을 찾아갑니다.',includes:['체형과 골격의 특징 살펴보기','균형을 살리는 실루엣과 핏 이해하기','옷의 소재와 디자인 선택 팁']},
-      styling:{title:'맞춤코디',eyebrow:'PERSONAL STYLING',image:'./shoping/맞춤코디(8만원).jpg',price:'8만원',lead:'나의 취향과 일상에 자연스럽게 이어지는 스타일.',description:'평소 취향과 생활 방식, 원하는 이미지를 함께 살펴보고 실제 일상에서 활용할 수 있는 코디 방향을 제안합니다.\n옷장 속 아이템을 더 잘 활용하고 나만의 분위기를 표현할 수 있도록 스타일의 기준을 정리합니다.',includes:['평소 취향과 원하는 이미지 정리','상황과 라이프스타일에 맞는 코디 방향','컬러와 아이템 조합 및 스타일링 팁']}
+      styling:{title:'맞춤코디',eyebrow:'PERSONAL STYLING',image:'./shoping/맞춤코디(8만원).jpg',price:'8만원',lead:'나의 취향과 일상에 자연스럽게 이어지는 스타일.',description:'평소 취향과 생활 방식, 원하는 이미지를 함께 살펴보고 실제 일상에서 활용할 수 있는 코디 방향을 제안합니다.\n옷장 속 아이템을 더 잘 활용하고 나만의 분위기를 표현할 수 있도록 스타일의 기준을 정리합니다.',includes:['평소 취향과 원하는 이미지 정리','상황과 라이프스타일에 맞는 코디 방향','컬러와 아이템 조합 및 스타일링 팁']},
+      perfume:{title:'나만의 향수 만들기',eyebrow:'CREATE YOUR OWN SCENT',image:'./img/향수만들기.jpg',price:'10만원',lead:'나를 닮은 향을 찾아가는 시간.',description:'좋아하는 향과 취향을 천천히 탐색하고, 다양한 향료를 직접 맡아보며 나만의 조합을 만들어봅니다.\n정해진 향을 고르는 것이 아니라 지금의 나를 표현하는 향을 직접 완성하는 경험입니다.',includes:['평소 좋아하는 향과 취향 탐색하기','다양한 향료와 향의 조합 경험하기','나만의 향을 직접 조향하고 완성하기']}
     };
     const key=new URLSearchParams(location.search).get('type')||'color';
     const service=services[key]||services.color;
