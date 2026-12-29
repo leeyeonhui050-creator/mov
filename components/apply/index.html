@@ -39,6 +39,17 @@
     <section class="apply-form-wrap">
       <form id="applicationForm" novalidate>
         <div class="form-field">
+          <label for="service">신청 서비스 <span>*</span></label>
+          <select id="service" name="service" required>
+            <option value="">선택해주세요.</option>
+            <option value="퍼스널컬러">퍼스널컬러</option>
+            <option value="골격진단">골격진단</option>
+            <option value="맞춤코디">맞춤코디</option>
+            <option value="나만의 향수 만들기">나만의 향수 만들기</option>
+          </select>
+        </div>
+
+        <div class="form-field">
           <label for="name">이름 <span>*</span></label>
           <input id="name" name="name" type="text" placeholder="이름을 입력해주세요." required>
         </div>
