@@ -17,9 +17,13 @@ const phoneInput = document.getElementById("phone");
 const message = document.getElementById("formMessage");
 
 function formatPhone(value) {
-  const digits = value.replace(/\\D/g, "").slice(0, 11);
+  const digits = value.replace(/\D/g, "").slice(0, 11);
+
   if (digits.length <= 3) return digits;
-  if (digits.length <= 7) return `${digits.slice(0, 3)}-${digits.slice(3)}`;
+  if (digits.length <= 7) {
+    return `${digits.slice(0, 3)}-${digits.slice(3)}`;
+  }
+
   return `${digits.slice(0, 3)}-${digits.slice(3, 7)}-${digits.slice(7)}`;
 }
 
@@ -41,8 +45,8 @@ form.addEventListener("submit", async (event) => {
     return;
   }
 
-  const phoneDigits = phoneInput.value.replace(/\\D/g, "");
-  if (!/^010\\d{8}$/.test(phoneDigits)) {
+  const phoneDigits = phoneInput.value.replace(/\D/g, "");
+  if (!/^010\d{8}$/.test(phoneDigits)) {
     showMessage("연락처는 010으로 시작하는 휴대전화 번호 11자리로 입력해주세요.", "error");
     phoneInput.focus();
     return;
