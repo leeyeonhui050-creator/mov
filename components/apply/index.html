@@ -149,7 +149,7 @@
     const perfumeInterestField = document.getElementById('perfumeInterestField');
     const perfumeInterest = document.getElementById('perfumeInterest');
     function syncPerfumeInterest() {
-      const isPerfumeMain = serviceSelect.value === '나만의 향수 만들기';
+      const isPerfumeMain = applyServiceSelect.value === '나만의 향수 만들기';
       perfumeInterestField.hidden = isPerfumeMain;
       if (isPerfumeMain) perfumeInterest.value = '향수 체험 추가 희망';
     }
