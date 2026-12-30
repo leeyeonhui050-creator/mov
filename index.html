@@ -24,7 +24,17 @@
     .section{padding:130px 9%}.section-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:66px}.section-no{font-size:10px;letter-spacing:.18em;color:var(--accent)}.section-title{font-family:var(--serif);font-weight:400;font-size:clamp(42px,6vw,76px);line-height:1.08;letter-spacing:-.035em;margin:0}.section-title small{display:block;font-family:var(--sans);font-size:10px;letter-spacing:.2em;color:var(--accent);margin-bottom:20px;font-weight:500}
     .about{background:#eae7df}.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:9%;align-items:center}.about-visual{height:auto;aspect-ratio:2/3}.about-visual img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}.about-copy .korean{font-size:clamp(22px,2.4vw,32px);line-height:1.65;letter-spacing:-.06em;margin:0 0 28px}.about-copy p:last-child{font-size:13px;line-height:2.1;color:#69675f}
     .manifesto{text-align:center;padding:125px 8% 140px}.manifesto p{font-family:var(--serif);font-size:clamp(34px,5.4vw,70px);line-height:1.25;margin:0;letter-spacing:-.035em}.manifesto p em{color:var(--accent);font-weight:400}.manifesto span{display:block;margin-top:25px;font-size:10px;letter-spacing:.22em;color:var(--muted)}
-    .services{background:#292a27;color:#f5f3ee}.services .section-no,.services .section-title small{color:#b9a795}.service-intro{max-width:520px;margin:-25px 0 55px auto;color:#c6c2b9;font-size:13px;line-height:2}.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.service-card{border-top:1px solid #62615b;padding-top:22px}.service-card .index{font-family:var(--serif);font-size:32px;color:#b9a795}.service-card h3{font-size:17px;font-weight:500;margin:28px 0 13px}.service-card p{font-size:12px;line-height:1.9;color:#c6c2b9;margin:0}
+    .services{background:#292a27;color:#f5f3ee}.services .section-no,.services .section-title small{color:#b9a795}.service-intro{max-width:520px;margin:-25px 0 55px auto;color:#c6c2b9;font-size:13px;line-height:2}
+    .consulting-feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7%;align-items:center;margin:0 0 58px}
+    .consulting-photo-slot{aspect-ratio:4/3;background:#343531;border:1px solid #55564f;min-height:220px}
+    .consulting-feature-copy{max-width:480px}
+    .consulting-feature-copy .feature-kicker{font-size:9px;letter-spacing:.2em;color:#b9a795}
+    .consulting-feature-copy h3{font-size:clamp(23px,3vw,34px);line-height:1.45;font-weight:400;margin:17px 0}
+    .consulting-feature-copy p{font-size:12px;line-height:2;color:#c6c2b9;margin:0}
+    .mood-card.perfume-card .mood-number{left:auto;right:24px}
+    .mood-new{position:absolute;z-index:2;top:22px;left:22px;padding:8px 11px;background:#d7b99a;color:#292a27;font-size:9px;font-weight:700;letter-spacing:.16em}
+    .perfume-card>p strong{color:var(--accent);font-weight:600}
+    @media(max-width:760px){.consulting-feature{grid-template-columns:1fr;gap:25px}.consulting-photo-slot{min-height:0;aspect-ratio:4/3}}.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.service-card{border-top:1px solid #62615b;padding-top:22px}.service-card .index{font-family:var(--serif);font-size:32px;color:#b9a795}.service-card h3{font-size:17px;font-weight:500;margin:28px 0 13px}.service-card p{font-size:12px;line-height:1.9;color:#c6c2b9;margin:0}
     .gallery{padding-bottom:140px}.gallery-lead{display:flex;justify-content:space-between;align-items:end;margin-bottom:50px}.gallery-lead p{font-size:12px;line-height:1.9;color:var(--muted);max-width:330px}.gallery-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}.gallery-grid .image-slot:first-child{height:600px}.gallery-stack{display:grid;grid-template-rows:1fr 1fr;gap:18px}.gallery-stack .image-slot{min-height:280px}
     .mood-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}@media(max-width:1000px){.mood-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
     .mood-card{display:block;min-width:0}
@@ -77,7 +87,15 @@
     <section class="manifesto"><p>Not someone else.<br><em>Just more of you.</em></p><span>YOUR STYLE, YOUR STORY.</span></section>
     <section class="section services" id="consulting">
       <div class="section-head"><span class="section-no">02 / CONSULTING</span><h2 class="section-title"><small>WHAT WE EXPLORE</small>Discover your<br>personal style.</h2></div>
-      <p class="service-intro">나를 이루는 여러 요소를 함께 살펴보고, 지금의 나에게 어울리는 방향을 찾아갑니다.</p>
+      <p class="service-intro">나의 성향과 분위기를 이해하고, 어울리는 스타일을 찾아갑니다. 스타일링에 나를 닮은 향까지 더해 나만의 인상을 완성할 수 있습니다.</p>
+      <div class="consulting-feature">
+        <div class="consulting-photo-slot" role="img" aria-label="컨설팅 사진을 추후 추가할 자리"></div>
+        <div class="consulting-feature-copy">
+          <span class="feature-kicker">PERSONAL CONSULTING</span>
+          <h3>나를 이해하는 것부터<br>스타일과 향을 완성하는 순간까지.</h3>
+          <p>개인의 성향과 취향에 맞춰 스타일링을 제안하고, 원한다면 그 분위기에 어울리는 향까지 함께 찾아갑니다.</p>
+        </div>
+      </div>
       <div class="service-grid">
         <article class="service-card"><span class="index">01</span><h3>Personal Color</h3><p>피부 톤과 전체적인 인상을 살펴 나에게 조화로운 컬러를 알아봅니다.</p></article>
         <article class="service-card"><span class="index">02</span><h3>Personal Image</h3><p>내가 가진 분위기와 원하는 이미지를 바탕으로 어울리는 스타일을 찾아봅니다.</p></article>
@@ -102,10 +120,10 @@
           <div class="mood-meta"><div><span class="mood-kicker">PERSONAL STYLING</span><h3>맞춤코디</h3></div><span class="mood-link">EXPLORE ↗</span></div>
           <p>취향과 일상에 맞춰 바로 활용할 수 있는 스타일을 제안합니다.</p>
         </a>
-        <a class="mood-card" href="./service.html?type=perfume">
-          <div class="mood-image"><img src="./img/main1.jpg" alt="나만의 향수 만들기"><span class="mood-number">04</span><span class="mood-arrow">↗</span></div>
+        <a class="mood-card perfume-card" href="./service.html?type=perfume">
+          <div class="mood-image"><img src="./img/main1.jpg" alt="나만의 향수 만들기"><span class="mood-new">NEW</span><span class="mood-number">04</span><span class="mood-arrow">↗</span></div>
           <div class="mood-meta"><div><span class="mood-kicker">CREATE YOUR OWN SCENT</span><h3>나만의 향수 만들기</h3></div><span class="mood-link">EXPLORE ↗</span></div>
-          <p>좋아하는 향과 취향을 탐색하고 나만의 향을 직접 만들어봅니다.</p>
+          <p>나의 성향과 스타일에 어울리는 향을 직접 조향해 나만의 분위기를 완성합니다.</p>
         </a>
       </div>
     </section>
