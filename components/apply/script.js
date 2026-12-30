@@ -22,13 +22,8 @@ const message = document.getElementById("formMessage");
 function formatPhone(value) {
   const digits = value.replace(/\D/g, "").slice(0, 11);
 
-  if (digits.length <= 3) {
-    return digits;
-  }
-
-  if (digits.length <= 7) {
-    return `${digits.slice(0, 3)}-${digits.slice(3)}`;
-  }
+  if (digits.length <= 3) return digits;
+  if (digits.length <= 7) return `${digits.slice(0, 3)}-${digits.slice(3)}`;
 
   return `${digits.slice(0, 3)}-${digits.slice(3, 7)}-${digits.slice(7)}`;
 }
@@ -44,7 +39,6 @@ phoneInput.addEventListener("input", () => {
 
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
-
   showMessage("");
 
   const phoneDigits = phoneInput.value.replace(/\D/g, "");
@@ -54,7 +48,6 @@ form.addEventListener("submit", async (event) => {
       "연락처는 010으로 시작하는 휴대전화 번호 11자리로 입력해주세요.",
       "error"
     );
-
     phoneInput.focus();
     return;
   }
@@ -65,7 +58,6 @@ form.addEventListener("submit", async (event) => {
   }
 
   const submitButton = form.querySelector(".submit-button");
-
   submitButton.disabled = true;
   submitButton.textContent = "SUBMITTING...";
 
@@ -73,29 +65,19 @@ form.addEventListener("submit", async (event) => {
   const isPerfume = selectedService === "나만의 향수 만들기";
 
   const payload = {
-    // 신청 서비스: Apps Script에서 스타일/향수 저장 경로를 구분
     service: selectedService,
-
-    // 기본 신청 정보
     name: document.getElementById("name").value.trim(),
     gender: document.getElementById("gender").value,
     age: document.getElementById("age").value,
     address: document.getElementById("address").value.trim(),
     available: document.getElementById("available").value.trim(),
     phone: phoneDigits,
-
-    // 스타일 신청의 향수 추가 희망 여부
-    // 향수 단독 신청은 Apps Script에서 별도 향수 시트로 분기
     desired: isPerfume
       ? "향수 체험 신청"
       : document.getElementById("perfumeInterest").value,
-
-    // 고3 여부 및 입시 정보
     highSchoolSenior: document.getElementById("highSchoolSenior").value,
     desiredRegion: document.getElementById("desiredRegion").value,
     admissionResult: document.getElementById("admissionResult").value,
-
-    // 기존 Apps Script 필드 호환 유지
     job: "",
     callTime: "",
     instagram: "",
@@ -103,6 +85,8 @@ form.addEventListener("submit", async (event) => {
   };
 
   try {
+    // Apps Script 웹 앱으로 JSON 본문을 전송한다.
+    // no-cors 응답은 읽을 수 없으므로 서버의 실제 저장 성공을 보증하지 않는다.
     await fetch(GOOGLE_APPS_SCRIPT_URL, {
       method: "POST",
       mode: "no-cors",
@@ -113,24 +97,21 @@ form.addEventListener("submit", async (event) => {
     });
 
     form.reset();
-
     showMessage(
-      "신청이 접수되었습니다. 확인 후 연락드리겠습니다.",
+      "신청 정보 전송을 요청했습니다. 접수 확인 후 연락드리겠습니다.",
       "success"
     );
 
     setTimeout(() => {
       window.location.href = "../../index.html";
-    }, 2000);
+    }, 2500);
 
   } catch (error) {
     console.error(error);
-
     showMessage(
-      "전송 중 문제가 발생했습니다. 잠시 후 다시 시도해주세요.",
+      "전송 중 문제가 발생했습니다. 입력 내용을 확인한 뒤 다시 시도해주세요.",
       "error"
     );
-
   } finally {
     submitButton.disabled = false;
     submitButton.textContent = "APPLICATION SUBMIT ↗";
