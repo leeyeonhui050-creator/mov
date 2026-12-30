@@ -64,6 +64,7 @@ form.addEventListener("submit", async (event) => {
     available: document.getElementById("available").value.trim(),
     phone: phoneDigits,
     desired: isPerfume ? "향수 체험 신청" : document.getElementById("perfumeInterest").value,
+    perfumeExperience: isPerfume ? "향수 체험 추가 희망" : document.getElementById("perfumeInterest").value,
     highSchoolSenior: document.getElementById("highSchoolSenior").value,
     desiredRegion: document.getElementById("desiredRegion").value,
     admissionResult: document.getElementById("admissionResult").value,
