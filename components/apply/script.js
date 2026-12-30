@@ -1,6 +1,3 @@
-const GOOGLE_APPS_SCRIPT_URL =
-  "https://script.google.com/macros/s/AKfycbwOu6SBgYnY7QyhRVcMcE96hAN7F_IdIWcFx7NASAhXexdZIJh9Ev79lrtwRcac3gZBJQ/exec";
-
 const form = document.getElementById("applicationForm");
 const serviceSelect = document.getElementById("service");
 const requestedService = new URLSearchParams(window.location.search).get("service");
@@ -20,11 +17,9 @@ const phoneInput = document.getElementById("phone");
 const message = document.getElementById("formMessage");
 
 function formatPhone(value) {
-  const digits = value.replace(/\D/g, "").slice(0, 11);
-
+  const digits = value.replace(/\\D/g, "").slice(0, 11);
   if (digits.length <= 3) return digits;
   if (digits.length <= 7) return `${digits.slice(0, 3)}-${digits.slice(3)}`;
-
   return `${digits.slice(0, 3)}-${digits.slice(3, 7)}-${digits.slice(7)}`;
 }
 
@@ -41,19 +36,15 @@ form.addEventListener("submit", async (event) => {
   event.preventDefault();
   showMessage("");
 
-  const phoneDigits = phoneInput.value.replace(/\D/g, "");
-
-  if (!/^010\d{8}$/.test(phoneDigits)) {
-    showMessage(
-      "연락처는 010으로 시작하는 휴대전화 번호 11자리로 입력해주세요.",
-      "error"
-    );
-    phoneInput.focus();
+  if (!form.checkValidity()) {
+    form.reportValidity();
     return;
   }
 
-  if (!form.checkValidity()) {
-    form.reportValidity();
+  const phoneDigits = phoneInput.value.replace(/\\D/g, "");
+  if (!/^010\\d{8}$/.test(phoneDigits)) {
+    showMessage("연락처는 010으로 시작하는 휴대전화 번호 11자리로 입력해주세요.", "error");
+    phoneInput.focus();
     return;
   }
 
@@ -72,9 +63,7 @@ form.addEventListener("submit", async (event) => {
     address: document.getElementById("address").value.trim(),
     available: document.getElementById("available").value.trim(),
     phone: phoneDigits,
-    desired: isPerfume
-      ? "향수 체험 신청"
-      : document.getElementById("perfumeInterest").value,
+    desired: isPerfume ? "향수 체험 신청" : document.getElementById("perfumeInterest").value,
     highSchoolSenior: document.getElementById("highSchoolSenior").value,
     desiredRegion: document.getElementById("desiredRegion").value,
     admissionResult: document.getElementById("admissionResult").value,
@@ -85,31 +74,29 @@ form.addEventListener("submit", async (event) => {
   };
 
   try {
-    // Apps Script 웹 앱으로 JSON 본문을 전송한다.
-    // no-cors 응답은 읽을 수 없으므로 서버의 실제 저장 성공을 보증하지 않는다.
-    await fetch(GOOGLE_APPS_SCRIPT_URL, {
+    const response = await fetch("/api/apply", {
       method: "POST",
-      mode: "no-cors",
-      headers: {
-        "Content-Type": "text/plain;charset=utf-8"
-      },
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload)
     });
 
+    const result = await response.json();
+    if (!response.ok || result.success !== true) {
+      throw new Error(result.message || "신청 정보 저장에 실패했습니다.");
+    }
+
+    showMessage("신청이 정상적으로 접수되었습니다. 감사합니다.", "success");
     form.reset();
-    showMessage(
-      "신청 정보 전송을 요청했습니다. 접수 확인 후 연락드리겠습니다.",
-      "success"
-    );
+    serviceSelect.value = "";
+    phoneInput.value = "";
 
     setTimeout(() => {
       window.location.href = "../../index.html";
     }, 2500);
-
   } catch (error) {
-    console.error(error);
+    console.error("MOV application submit error:", error);
     showMessage(
-      "전송 중 문제가 발생했습니다. 입력 내용을 확인한 뒤 다시 시도해주세요.",
+      `신청 저장에 실패했습니다. 입력 내용은 유지됩니다. (${error.message})`,
       "error"
     );
   } finally {
