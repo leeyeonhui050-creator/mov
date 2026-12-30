@@ -145,11 +145,7 @@
 
   <script src="./script.js"></script>
   <script>
-    const requestedService = new URLSearchParams(window.location.search).get('service');
-    const serviceSelect = document.getElementById('service');
-    const serviceLabels = {color:'퍼스널컬러', skeleton:'골격진단', styling:'맞춤코디', perfume:'나만의 향수 만들기'};
-    if (requestedService && serviceLabels[requestedService]) serviceSelect.value = serviceLabels[requestedService];
-
+    const applyServiceSelect = document.getElementById('service');
     const perfumeInterestField = document.getElementById('perfumeInterestField');
     const perfumeInterest = document.getElementById('perfumeInterest');
     function syncPerfumeInterest() {
@@ -157,7 +153,7 @@
       perfumeInterestField.hidden = isPerfumeMain;
       if (isPerfumeMain) perfumeInterest.value = '향수 체험 추가 희망';
     }
-    serviceSelect.addEventListener('change', syncPerfumeInterest);
+    applyServiceSelect.addEventListener('change', syncPerfumeInterest);
     syncPerfumeInterest();
 
     const highSchoolSenior = document.getElementById('highSchoolSenior');
