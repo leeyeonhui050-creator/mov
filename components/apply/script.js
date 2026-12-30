@@ -81,7 +81,13 @@ form.addEventListener("submit", async (event) => {
     age: document.getElementById("age").value,
     address: document.getElementById("address").value.trim(),
     available: document.getElementById("available").value.trim(),
-    phone: phoneDigits
+    phone: phoneDigits,
+    desired: document.getElementById("service").value === "나만의 향수 만들기"
+      ? "향수 체험 신청"
+      : document.getElementById("perfumeInterest").value,
+    reason: document.getElementById("highSchoolSenior").value === "고등학교 3학년"
+      ? "입시 희망 권역: " + document.getElementById("desiredRegion").value + " / 입시 결과: " + document.getElementById("admissionResult").value
+      : ""
   };
 
 
