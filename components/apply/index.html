@@ -49,6 +49,16 @@
           </select>
         </div>
 
+        <div class="form-field" id="perfumeInterestField">
+          <label for="perfumeInterest">나만의 향수 만들기도 희망하시나요?</label>
+          <select id="perfumeInterest" name="desired">
+            <option value="">선택해주세요.</option>
+            <option value="향수 체험 추가 희망">희망합니다.</option>
+            <option value="향수 체험 추가 희망하지 않음">희망하지 않습니다.</option>
+          </select>
+          <p class="field-help">스타일링과 함께 나에게 어울리는 향까지 찾아볼 수 있습니다.</p>
+        </div>
+
         <div class="form-field">
           <label for="name">이름 <span>*</span></label>
           <input id="name" name="name" type="text" placeholder="이름을 입력해주세요." required>
@@ -66,6 +76,35 @@
         <div class="form-field">
           <label for="age">나이 <span>*</span></label>
           <input id="age" name="age" type="number" min="1" max="120" placeholder="나이를 입력해주세요." required>
+        </div>
+
+        <div class="form-field">
+          <label for="highSchoolSenior">현재 고등학교 3학년인가요?</label>
+          <select id="highSchoolSenior" name="highSchoolSenior">
+            <option value="해당 없음" selected>해당 없음</option>
+            <option value="고등학교 3학년">네, 고등학교 3학년입니다.</option>
+          </select>
+        </div>
+
+        <div id="admissionFields" hidden>
+          <div class="form-field">
+            <label for="desiredRegion">Q1. 입시 희망 학교 권역은 어디인가요? <span>*</span></label>
+            <select id="desiredRegion" name="desiredRegion">
+              <option value="">선택해주세요.</option>
+              <option value="서울권">서울권</option>
+              <option value="경기권">경기권</option>
+              <option value="지방권">지방권</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="admissionResult">Q2. 입시 결과는 어떻게 되시나요? <span>*</span></label>
+            <select id="admissionResult" name="admissionResult">
+              <option value="">선택해주세요.</option>
+              <option value="최종합격">최종합격</option>
+              <option value="입시중">입시 중</option>
+              <option value="재수예정">재수 예정</option>
+            </select>
+          </div>
         </div>
 
         <div class="form-field">
@@ -106,6 +145,38 @@
 
   <script src="./script.js"></script>
   <script>
+    const requestedService = new URLSearchParams(window.location.search).get('service');
+    const serviceSelect = document.getElementById('service');
+    const serviceLabels = {color:'퍼스널컬러', skeleton:'골격진단', styling:'맞춤코디', perfume:'나만의 향수 만들기'};
+    if (requestedService && serviceLabels[requestedService]) serviceSelect.value = serviceLabels[requestedService];
+
+    const perfumeInterestField = document.getElementById('perfumeInterestField');
+    const perfumeInterest = document.getElementById('perfumeInterest');
+    function syncPerfumeInterest() {
+      const isPerfumeMain = serviceSelect.value === '나만의 향수 만들기';
+      perfumeInterestField.hidden = isPerfumeMain;
+      if (isPerfumeMain) perfumeInterest.value = '향수 체험 추가 희망';
+    }
+    serviceSelect.addEventListener('change', syncPerfumeInterest);
+    syncPerfumeInterest();
+
+    const highSchoolSenior = document.getElementById('highSchoolSenior');
+    const admissionFields = document.getElementById('admissionFields');
+    const desiredRegion = document.getElementById('desiredRegion');
+    const admissionResult = document.getElementById('admissionResult');
+    function syncAdmissionFields() {
+      const isSenior = highSchoolSenior.value === '고등학교 3학년';
+      admissionFields.hidden = !isSenior;
+      desiredRegion.required = isSenior;
+      admissionResult.required = isSenior;
+      if (!isSenior) {
+        desiredRegion.value = '';
+        admissionResult.value = '';
+      }
+    }
+    highSchoolSenior.addEventListener('change', syncAdmissionFields);
+    syncAdmissionFields();
+
     const menuToggle = document.querySelector('[data-menu-toggle]');
     const menuPanel = document.querySelector('[data-menu-panel]');
     if (menuToggle && menuPanel) {
